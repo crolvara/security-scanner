@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      # Frontend is served by nginx on the same host; allow its origin.
+      CORS_ORIGINS: "http://localhost,http://127.0.0.1"
+      # Exactly one reverse proxy (the frontend nginx) sits in front of the API,
+      # so the real client IP is one hop from the right of X-Forwarded-For.
+      TRUSTED_PROXY_COUNT: "1"
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped

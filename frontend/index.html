@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>API Security Scanner</title>
+    <style>
+      /* Critical inline styles: paint a branded shell before React mounts. */
+      :root { color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: #000000; }
+      #boot {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        font-family: system-ui, sans-serif; color: #4a7d5f;
+      }
+      #boot .dot {
+        width: 10px; height: 10px; border-radius: 50%; background: #10d977;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%,100%{opacity:.3;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot"><div class="dot"></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

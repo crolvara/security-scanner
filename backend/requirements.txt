@@ -1,0 +1,26 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sse-starlette==2.2.1
+python-multipart==0.0.20
+
+# Config
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# HTTP client for scanning targets
+httpx==0.28.1
+# Route TLS verification through the OS trust store (Windows/corporate/AV roots)
+truststore==0.10.4
+
+# Database (Neon Postgres, async)
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+greenlet==3.1.1
+
+# Security analysis
+cryptography==44.0.0
+pyjwt==2.10.1
+
+# OpenAPI / Swagger spec parsing
+pyyaml==6.0.2
