@@ -1,4 +1,4 @@
-"""SSRF gate regression tests — the scanner's most safety-critical code."""
+"""SSRF gate regression tests - the scanner's most safety-critical code."""
 from __future__ import annotations
 
 import pytest

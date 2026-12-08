@@ -2,7 +2,7 @@
 
 Sets safe defaults in the environment BEFORE any app module is imported, so the
 settings singleton (and the DB engine built at import time) never depends on a
-real `.env`. These tests exercise pure logic only — no network, no database.
+real `.env`. These tests exercise pure logic only - no network, no database.
 """
 from __future__ import annotations
 

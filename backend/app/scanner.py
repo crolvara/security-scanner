@@ -55,7 +55,7 @@ async def run_scan(
             await on_event(event)
 
     async with SafeHttpClient() as client:
-        # Primary fetch — also the first SSRF gate. If it fails, the whole scan
+        # Primary fetch - also the first SSRF gate. If it fails, the whole scan
         # cannot proceed meaningfully.
         try:
             base_response = await client.request("GET", target_url)
@@ -87,7 +87,7 @@ async def run_scan(
             await emit({"type": "check_start", "category": check.category})
             try:
                 found = await check.run(ctx)
-            except Exception as exc:  # noqa: BLE001 — one check must not kill the scan
+            except Exception as exc:  # noqa: BLE001 - one check must not kill the scan
                 # A scanner-side failure is not a target vulnerability, so mark
                 # it ok=True: it stays visible as a note without inflating the
                 # issue count or (mis)scoring the target at 0 weight.
@@ -99,7 +99,7 @@ async def run_scan(
                     remediation="Try again; if it recurs, this is a bug in the scanner.",
                 )]
             # Record findings the moment the check finishes, not when the
-            # as_completed loop awaits it — otherwise a deadline firing between
+            # as_completed loop awaits it - otherwise a deadline firing between
             # completion and await would drop an already-finished check's findings
             # from the saved report even though they were streamed over SSE.
             all_findings.extend(found)
@@ -112,7 +112,7 @@ async def run_scan(
                 for coro in asyncio.as_completed(tasks):
                     await coro
         except TimeoutError:
-            # Not a target defect — a scanner constraint. ok=True keeps it as a
+            # Not a target defect - a scanner constraint. ok=True keeps it as a
             # visible note without counting as an issue or scoring at 0 weight.
             all_findings.append(Finding(
                 check_id="scanner", category="General",

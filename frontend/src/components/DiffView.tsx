@@ -42,7 +42,7 @@ export function DiffView({ diff }: { diff: DiffResult }) {
         <div className="diff-compare">
           <div className="diff-grade">
             <div className="history-grade" style={{ background: gradeColor(diff.previous.grade), width: 46, height: 46 }}>
-              {diff.previous.grade ?? "—"}
+              {diff.previous.grade ?? "-"}
             </div>
             <div className="history-date">{formatDate(diff.previous.created_at)}</div>
             <div className="history-date">{diff.previous.score}/100</div>
@@ -50,7 +50,7 @@ export function DiffView({ diff }: { diff: DiffResult }) {
           <div className="diff-arrow" style={{ color: deltaColor }}>-&gt;</div>
           <div className="diff-grade">
             <div className="history-grade" style={{ background: gradeColor(diff.current.grade), width: 46, height: 46 }}>
-              {diff.current.grade ?? "—"}
+              {diff.current.grade ?? "-"}
             </div>
             <div className="history-date">{formatDate(diff.current.created_at)}</div>
             <div className="history-date">{diff.current.score}/100</div>
@@ -67,7 +67,7 @@ export function DiffView({ diff }: { diff: DiffResult }) {
       <Group title="Fixed" color="var(--sev-pass)" items={diff.resolved ?? []}
         empty="No issues fixed since the previous scan." />
       <Group title="New issues" color="var(--sev-critical)" items={diff.added ?? []}
-        empty="No new issues — nothing got worse." />
+        empty="No new issues - nothing got worse." />
       <Group title="Still active" color="var(--text-dim)" items={diff.persisted ?? []}
         empty="No carried-over issues." muted />
     </div>

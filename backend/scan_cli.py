@@ -35,7 +35,7 @@ _SEV_TAG = {
 
 
 async def _main() -> int:
-    parser = argparse.ArgumentParser(description="API Security Scanner — CLI")
+    parser = argparse.ArgumentParser(description="API Security Scanner - CLI")
     parser.add_argument("url", help="Target API URL")
     parser.add_argument("--fail-under", type=int, default=70,
                         help="Fail (exit 1) if score is below this (default 70)")
@@ -49,7 +49,7 @@ async def _main() -> int:
         if args.json:
             print(json.dumps({"error": report.error}, ensure_ascii=False))
         else:
-            print(f"ERROR: the scan could not run — {report.error}")
+            print(f"ERROR: the scan could not run - {report.error}")
         return 2
 
     if args.json:

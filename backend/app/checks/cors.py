@@ -39,7 +39,7 @@ class CorsCheck(BaseCheck):
             return [self.finding(
                 title="No CORS headers",
                 severity=Severity.INFO, ok=True,
-                description="The server does not return Access-Control-Allow-Origin — cross-origin access is restricted by the browser.",
+                description="The server does not return Access-Control-Allow-Origin - cross-origin access is restricted by the browser.",
                 remediation="No action required if cross-origin access is not needed.",
             )]
 
@@ -50,7 +50,7 @@ class CorsCheck(BaseCheck):
             findings.append(self.finding(
                 title="Dangerous CORS configuration: reflected origin + credentials",
                 severity=Severity.CRITICAL,
-                description="The server reflects an arbitrary Origin and allows credentials — any site can read authenticated responses.",
+                description="The server reflects an arbitrary Origin and allows credentials - any site can read authenticated responses.",
                 remediation="Use a fixed allow-list of trusted origins; never combine a dynamic Origin with Allow-Credentials: true.",
                 evidence=f"ACAO: {acao} | ACAC: true", owasp=OWASP_MISCONFIG, cwe="CWE-942",
             ))
@@ -66,7 +66,7 @@ class CorsCheck(BaseCheck):
             findings.append(self.finding(
                 title="CORS reflects an arbitrary Origin",
                 severity=Severity.MEDIUM,
-                description="The server returns the Origin we supplied — no allow-list validation.",
+                description="The server returns the Origin we supplied - no allow-list validation.",
                 remediation="Validate the Origin against a list of allowed domains.",
                 evidence=f"ACAO: {acao}", owasp=OWASP_MISCONFIG, cwe="CWE-942",
             ))

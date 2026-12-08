@@ -25,14 +25,14 @@ class AuthCheck(BaseCheck):
             findings.append(self.finding(
                 title="Endpoint requires authentication",
                 severity=Severity.INFO, ok=True,
-                description=f"A request without credentials returned {resp.status_code} — a protection mechanism is in place.",
+                description=f"A request without credentials returned {resp.status_code} - a protection mechanism is in place.",
                 remediation="No action required.",
                 evidence=f"HTTP {resp.status_code}",
                 owasp="API2:2023 Broken Authentication",
             ))
         elif 200 <= resp.status_code < 300:
             # A single arbitrary URL returning 2xx without credentials is expected
-            # for any public endpoint — we have no signal it *should* be protected,
+            # for any public endpoint - we have no signal it *should* be protected,
             # so this is an observation to verify, not a scored defect. (The
             # OpenAPI inventory check, which knows the declared surface, is where
             # unauthenticated access is flagged as a real issue.)

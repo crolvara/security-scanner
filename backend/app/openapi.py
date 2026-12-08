@@ -1,7 +1,7 @@
 """OpenAPI / Swagger spec parsing.
 
 Extracts the base URL and the list of (method, url) endpoints from an OpenAPI 3
-or Swagger 2 document (JSON or YAML). No network scanning happens here — this is
+or Swagger 2 document (JSON or YAML). No network scanning happens here - this is
 pure parsing; the actual probing lives in the inventory check.
 """
 from __future__ import annotations

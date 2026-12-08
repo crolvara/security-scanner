@@ -1,7 +1,7 @@
 /* ============================================================
-   API Security Scanner — design system
+   API Security Scanner - design system
    Monochrome "terminal" aesthetic: black surfaces, green ink.
-   Only two colors — black and green. Hierarchy comes from green
+   Only two colors - black and green. Hierarchy comes from green
    brightness/opacity, never from a second hue.
    ============================================================ */
 :root {
@@ -25,7 +25,7 @@
   /* Darkest inset surface (inputs, segmented control, evidence blocks) */
   --surface-inset: #030806;
 
-  /* Severity — single hue, differentiated by brightness only */
+  /* Severity - single hue, differentiated by brightness only */
   --sev-critical: #10d977;
   --sev-high: #1fc978;
   --sev-medium: #2bb673;
@@ -33,7 +33,7 @@
   --sev-info: #4a7d5f;
   --sev-pass: #10d977;
 
-  /* Grades — bright (good) → dim (poor) emerald ramp */
+  /* Grades - bright (good) → dim (poor) emerald ramp */
   --grade-a: #34d399;
   --grade-b: #2fc98a;
   --grade-c: #2bb673;

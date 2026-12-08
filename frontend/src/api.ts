@@ -33,7 +33,7 @@ export function startScanStream(
       try {
         parsed = JSON.parse((e as MessageEvent).data) as ScanEvent;
       } catch {
-        return; // malformed frame — ignore, and crucially don't mark finished,
+        return; // malformed frame - ignore, and crucially don't mark finished,
                 // so a corrupt terminal frame still lets onerror recover the UI
       }
       onEvent(parsed);

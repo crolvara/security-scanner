@@ -52,7 +52,7 @@ def test_ok_findings_ignored_in_diff():
 def test_duplicate_keys_deduped():
     base = scan()
     current = scan(row("h", "Missing header X"), row("h", "Missing header Y"))
-    # Both collapse to "h|Missing header #"? No — no digits; different text.
+    # Both collapse to "h|Missing header #"? No - no digits; different text.
     diff = compute_diff(current, base)
     assert diff["counts"]["added"] == 2
 

@@ -3,7 +3,7 @@ swap to migrations once the schema stabilises."""
 from __future__ import annotations
 
 from app.db.base import Base, engine
-from app.db import models  # noqa: F401 — register mappers
+from app.db import models  # noqa: F401 - register mappers
 
 
 async def init_db() -> None:

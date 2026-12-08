@@ -2,7 +2,7 @@
 
 Runs only when a spec was supplied. Enumerates the declared endpoints and, for
 the SAFE ones (GET/HEAD), probes them WITHOUT credentials to find endpoints that
-return data unauthenticated — a strong signal for Broken Object/Function Level
+return data unauthenticated - a strong signal for Broken Object/Function Level
 Authorization and Broken Authentication. Write endpoints (POST/PUT/DELETE) are
 never sent; they are only inventoried.
 """

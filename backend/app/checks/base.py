@@ -7,7 +7,7 @@ from app.core.http_client import SafeHttpClient, SafeResponse
 from app.core.severity import Severity
 
 # The `findings.title` column is VARCHAR(256). Titles can embed server-controlled
-# text (e.g. a cookie name), so clamp defensively — otherwise an oversized title
+# text (e.g. a cookie name), so clamp defensively - otherwise an oversized title
 # would raise on INSERT and lose the whole scan. Leave headroom below the limit.
 _MAX_TITLE_LEN = 250
 

@@ -44,7 +44,7 @@ class _PinningBackend(httpcore.AnyIOBackend):
 
     Resolution and connection happen atomically here, so there is no TOCTOU
     window for time-based DNS rebinding: the address we vet is the address we
-    connect to. TLS SNI / the Host header are unaffected — httpx derives those
+    connect to. TLS SNI / the Host header are unaffected - httpx derives those
     from the request URL's hostname, not from the connect target.
     """
 
@@ -126,7 +126,7 @@ class SafeHttpClient:
                 is_redirect = 300 <= resp.status_code < 400 and location is not None
 
                 if follow and is_redirect:
-                    # Don't read the redirect body — just move to the next hop.
+                    # Don't read the redirect body - just move to the next hop.
                     next_url = urljoin(current, location)
                     redirects.append(Hop(current, resp.status_code, next_url))
                     current = next_url

@@ -12,30 +12,30 @@ methods, cookies, authentication, rate limiting, JWT, OpenAPI inventory) and
 produces a clean security report with an A–F grade, severity classification,
 and remediation guidance mapped to the **OWASP API Security Top 10**.
 
-![Scan report — security score, severity summary and per-category breakdown](docs/screenshot.png)
+![Scan report - security score, severity summary and per-category breakdown](docs/screenshot.png)
 
-> **Responsible use** — the scanner is non-invasive and only issues safe,
+> **Responsible use** - the scanner is non-invasive and only issues safe,
 > idempotent requests (`GET`/`HEAD`/`OPTIONS`/`TRACE`), but you must still
 > **scan only systems you own or are explicitly authorized to test**. Every
 > scan requires an explicit consent flag.
 
 ## Features
 
-- **Single-URL scan** with live progress (SSE) — grade hero, per-category
+- **Single-URL scan** with live progress (SSE) - grade hero, per-category
   breakdown, findings cards with evidence and remediation.
-- **OpenAPI / Swagger import** — pass a URL or paste a JSON/YAML spec; the
+- **OpenAPI / Swagger import** - pass a URL or paste a JSON/YAML spec; the
   scanner derives the base URL, enumerates endpoints, and probes **only** the
   safe ones (`GET`/`HEAD`) without credentials to find unauthenticated data
   exposure. Write endpoints are inventoried, never called.
-- **JWT inspection** — paste a token and it is decoded (never verified against
+- **JWT inspection** - paste a token and it is decoded (never verified against
   the target, never attacked): `alg:none`, weak algorithms, missing claims,
   excessive lifetime, sensitive data in the payload.
-- **Scan diff** — compare against the previous scan of the same URL: which
+- **Scan diff** - compare against the previous scan of the same URL: which
   issues were fixed, which are new, and the score delta.
-- **Shareable links** — every report has a unique `?scan=<id>` address.
+- **Shareable links** - every report has a unique `?scan=<id>` address.
 - **History** of scans (PostgreSQL), **JSON export**, **real PDF download**
   (rendered client-side, lazy-loaded).
-- **CLI mode** for CI/CD — `python scan_cli.py <url> --fail-under 70` returns
+- **CLI mode** for CI/CD - `python scan_cli.py <url> --fail-under 70` returns
   a meaningful exit code (0 pass / 1 fail / 2 error).
 
 ## Architecture
@@ -45,16 +45,16 @@ frontend (React 19 + Vite + TS strict)  ──/api──▶  backend (FastAPI, a
         report UI, SSE progress                       scan engine + checks
                                                               │
                                                               ▼
-                                                 PostgreSQL — scan history
+                                                 PostgreSQL - scan history
 ```
 
-- **Backend** — Python 3.13 + FastAPI. Modular checks with a shared interface
+- **Backend** - Python 3.13 + FastAPI. Modular checks with a shared interface
   (`app/checks/`), an async orchestrator with a global deadline, layered SSRF
   protection, a transparent scoring engine, and SSE live progress.
-- **Frontend** — React 19 + Vite + TypeScript (strict). No CSS framework — a
+- **Frontend** - React 19 + Vite + TypeScript (strict). No CSS framework - a
   small custom design system (black + emerald "terminal console" aesthetic),
   accessible and responsive.
-- **DB** — PostgreSQL via SQLAlchemy async + asyncpg (works with Neon /
+- **DB** - PostgreSQL via SQLAlchemy async + asyncpg (works with Neon /
   PgBouncer transaction pooling out of the box).
 
 ## Checks
@@ -72,7 +72,7 @@ frontend (React 19 + Vite + TS strict)  ──/api──▶  backend (FastAPI, a
 | API inventory (OpenAPI) | spec import, endpoint enumeration, detecting unauthenticated GET endpoints | API1/API2/API9 |
 
 Adding a check is one file: subclass `BaseCheck` in `backend/app/checks/` and
-register the instance in `ALL_CHECKS` — nothing else to wire up.
+register the instance in `ALL_CHECKS` - nothing else to wire up.
 
 ## Quick start
 
@@ -146,19 +146,19 @@ one place (`core/scoring.py`) and are exposed via `GET /api/meta/checks`.
 Because the scanner fetches arbitrary URLs server-side, it is hardened against
 being turned into a weapon:
 
-- **SSRF protection** — every outgoing connection (including raw TLS sockets
+- **SSRF protection** - every outgoing connection (including raw TLS sockets
   and every redirect hop) goes through a validation gate that rejects private,
   loopback, link-local, and cloud-metadata addresses. DNS resolution and
   connect are atomic (the validated IP is pinned), so there is no
   DNS-rebinding window. `ALLOW_PRIVATE_TARGETS=true` exists for local testing
-  only — **always `false` in production**.
-- **Passivity** — only safe methods are ever sent to the target; dangerous
+  only - **always `false` in production**.
+- **Passivity** - only safe methods are ever sent to the target; dangerous
   methods are reported from the `Allow` header, never executed. JWTs are
   decoded locally, never attacked.
-- **Resource limits** — global scan deadline, per-request timeout, redirect
+- **Resource limits** - global scan deadline, per-request timeout, redirect
   cap, and a streaming response-size cap (a malicious target cannot OOM the
   process).
-- **Abuse controls** — explicit consent flag on every scan, per-IP API rate
+- **Abuse controls** - explicit consent flag on every scan, per-IP API rate
   limiting, and spoof-safe client-IP extraction (`TRUSTED_PROXY_COUNT`,
   fail-safe default `0`).
 

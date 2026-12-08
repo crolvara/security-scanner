@@ -8,7 +8,7 @@ certifi, so such connections fail with CERTIFICATE_VERIFY_FAILED even though a
 browser on the same machine works.
 
 `truststore` bridges Python's ssl module to the OS trust store. Verification is
-never disabled — it still happens, just against the same roots the OS already
+never disabled - it still happens, just against the same roots the OS already
 trusts. On a clean Linux server the OS store holds the standard public CAs, so
 this is safe in production too; it is the approach pip itself uses.
 """
@@ -20,7 +20,7 @@ _injected = False
 def enable_system_trust() -> None:
     """Route TLS verification through the OS trust store, once and idempotently.
 
-    Falls back silently to certifi if truststore is unavailable — verification
+    Falls back silently to certifi if truststore is unavailable - verification
     stays enabled either way; we never weaken it.
     """
     global _injected

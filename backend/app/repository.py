@@ -91,7 +91,7 @@ async def get_previous_scan(
 
     Ordering/comparison is lexicographic on `(created_at, id)` so two scans that
     share an identical server timestamp still get a deterministic, non-colliding
-    order — a plain `created_at <` would drop such a neighbour from the diff.
+    order - a plain `created_at <` would drop such a neighbour from the diff.
     """
     result = await session.execute(
         select(Scan)

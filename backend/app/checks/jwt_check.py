@@ -1,6 +1,6 @@
 """JWT inspection check (only runs when the user supplies a token).
 
-We decode the header and payload WITHOUT verifying the signature — this is an
+We decode the header and payload WITHOUT verifying the signature - this is an
 inspection tool, not an attack. It flags the classic JWT weaknesses.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ class JwtCheck(BaseCheck):
             findings.append(self.finding(
                 title="JWT uses `alg: none`",
                 severity=Severity.CRITICAL,
-                description="The token has no signature — anyone can forge a valid token.",
+                description="The token has no signature - anyone can forge a valid token.",
                 remediation="Disallow `none`; require a strong algorithm (RS256/ES256) and validate `alg` on the server.",
                 evidence=f"alg={header.get('alg')}", owasp=OWASP_AUTH, cwe="CWE-347",
             ))
@@ -59,10 +59,10 @@ class JwtCheck(BaseCheck):
 
         # Missing standard claims
         for claim, sev, why in (
-            ("exp", Severity.HIGH, "Missing `exp` — the token never expires."),
-            ("iat", Severity.LOW, "Missing `iat` — no issued-at time."),
-            ("aud", Severity.LOW, "Missing `aud` — the token is not bound to a specific audience."),
-            ("iss", Severity.LOW, "Missing `iss` — no issuer to validate against."),
+            ("exp", Severity.HIGH, "Missing `exp` - the token never expires."),
+            ("iat", Severity.LOW, "Missing `iat` - no issued-at time."),
+            ("aud", Severity.LOW, "Missing `aud` - the token is not bound to a specific audience."),
+            ("iss", Severity.LOW, "Missing `iss` - no issuer to validate against."),
         ):
             if claim not in payload:
                 findings.append(self.finding(
@@ -81,7 +81,7 @@ class JwtCheck(BaseCheck):
                     findings.append(self.finding(
                         title="JWT with an excessively long lifetime",
                         severity=Severity.MEDIUM,
-                        description=f"The token is valid for ~{hours} hours — a stolen token stays usable for a long time.",
+                        description=f"The token is valid for ~{hours} hours - a stolen token stays usable for a long time.",
                         remediation="Shorten the access token lifetime (e.g. 15 min) and introduce refresh tokens.",
                         evidence=f"lifetime≈{hours}h", owasp=OWASP_AUTH, cwe="CWE-613",
                     ))

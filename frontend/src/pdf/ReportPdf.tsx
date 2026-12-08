@@ -177,7 +177,7 @@ export function ReportPdf({ report }: { report: Report }) {
   const passed = report.findings.filter((f) => f.ok);
 
   return (
-    <Document title={`Security report — ${report.target_url}`} author="API Security Scanner">
+    <Document title={`Security report - ${report.target_url}`} author="API Security Scanner">
       <Page size="A4" style={s.page}>
         <View style={s.header} fixed>
           <View style={s.brand}>
@@ -195,7 +195,7 @@ export function ReportPdf({ report }: { report: Report }) {
         <View style={s.content}>
           <View style={s.hero}>
             <View style={s.gradeBox}>
-              <Text style={[s.gradeLetter, { color: gradeHex(report.grade) }]}>{report.grade ?? "—"}</Text>
+              <Text style={[s.gradeLetter, { color: gradeHex(report.grade) }]}>{report.grade ?? "-"}</Text>
               <Text style={s.gradeScore}>{score} / 100</Text>
             </View>
             <View style={{ flex: 1 }}>

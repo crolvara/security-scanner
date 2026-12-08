@@ -36,7 +36,7 @@ class TlsCheck(BaseCheck):
             return [self.finding(
                 title="Connection does not use HTTPS",
                 severity=Severity.HIGH,
-                description="The API is served over unencrypted HTTP — traffic can be intercepted and tampered with.",
+                description="The API is served over unencrypted HTTP - traffic can be intercepted and tampered with.",
                 remediation="Redirect all traffic to HTTPS and enable HSTS.",
                 owasp=OWASP_MISCONFIG, cwe="CWE-319",
             )]
@@ -46,7 +46,7 @@ class TlsCheck(BaseCheck):
         timeout = float(getattr(ctx.settings, "scan_per_request_timeout_seconds", 10.0))
         try:
             data = await asyncio.to_thread(_probe_tls, host, port, timeout)
-        except Exception as exc:  # noqa: BLE001 — surface as a finding, don't crash the scan
+        except Exception as exc:  # noqa: BLE001 - surface as a finding, don't crash the scan
             return [self.finding(
                 title="TLS handshake failed",
                 severity=Severity.MEDIUM,
@@ -138,7 +138,7 @@ class TlsCheck(BaseCheck):
             out.append(self.finding(
                 title="Self-signed certificate",
                 severity=Severity.HIGH,
-                description="Issuer and subject match — the certificate is self-signed and not trusted by browsers.",
+                description="Issuer and subject match - the certificate is self-signed and not trusted by browsers.",
                 remediation="Use a certificate from a publicly trusted CA.",
                 cwe="CWE-295",
             ))
@@ -156,7 +156,7 @@ def _probe_tls(host: str, port: int, timeout: float = 10.0) -> dict:
     result: dict = {"protocol": None, "cipher": None, "cert": None, "verify_error": None}
     safe_ip = resolve_and_validate(host)
 
-    # 1) Non-verifying handshake — always grab leaf cert + negotiated params.
+    # 1) Non-verifying handshake - always grab leaf cert + negotiated params.
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
@@ -168,7 +168,7 @@ def _probe_tls(host: str, port: int, timeout: float = 10.0) -> dict:
             if der:
                 result["cert"] = x509.load_der_x509_certificate(der)
 
-    # 2) Verifying handshake — capture trust errors (expired/self-signed/hostname).
+    # 2) Verifying handshake - capture trust errors (expired/self-signed/hostname).
     # A transient network error here (OSError) must NOT discard the findings we
     # already collected in step 1, so it is swallowed rather than propagated.
     vctx = ssl.create_default_context()
@@ -181,6 +181,6 @@ def _probe_tls(host: str, port: int, timeout: float = 10.0) -> dict:
     except ssl.SSLError as exc:
         result["verify_error"] = str(exc)
     except OSError:
-        pass  # connection/timeout glitch on the second connect — keep step-1 data
+        pass  # connection/timeout glitch on the second connect - keep step-1 data
 
     return result

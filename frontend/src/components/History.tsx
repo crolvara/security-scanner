@@ -29,7 +29,7 @@ export function History({ scans, onOpen }: Props) {
             className="history-grade"
             style={{ background: gradeColor(s.grade) }}
           >
-            {s.grade ?? "—"}
+            {s.grade ?? "-"}
           </div>
           <div className="history-url">{s.target_url}</div>
           <div className="history-date">

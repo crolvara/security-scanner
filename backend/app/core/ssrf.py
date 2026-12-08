@@ -84,7 +84,7 @@ def validate_target(url: str) -> str:
             raise SsrfError("Access to internal/reserved IP addresses is forbidden.")
         return url
     except ValueError:
-        pass  # not a literal IP — resolve it
+        pass  # not a literal IP - resolve it
 
     for ip in _resolve(host):
         if _ip_is_forbidden(ip):

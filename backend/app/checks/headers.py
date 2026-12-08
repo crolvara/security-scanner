@@ -59,14 +59,14 @@ class SecurityHeadersCheck(BaseCheck):
         headers = {k.lower(): v for k, v in resp.headers.items()}
         is_https = urlparse(resp.url).scheme == "https"
 
-        # HSTS — only meaningful over HTTPS.
+        # HSTS - only meaningful over HTTPS.
         if is_https:
             hsts = headers.get("strict-transport-security")
             if not hsts:
                 findings.append(self.finding(
                     title="Missing HSTS header",
                     severity=Severity.MEDIUM,
-                    description="Strict-Transport-Security is not set — downgrade attacks to HTTP are possible.",
+                    description="Strict-Transport-Security is not set - downgrade attacks to HTTP are possible.",
                     remediation="Add `Strict-Transport-Security: max-age=31536000; includeSubDomains`.",
                     owasp=OWASP_MISCONFIG, cwe="CWE-319",
                 ))

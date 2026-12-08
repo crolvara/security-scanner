@@ -15,7 +15,7 @@ function GradeHero({ report }: { report: ReportT }) {
         style={{ ["--v" as string]: score, ["--ring-color" as string]: color }}
       >
         <div className="grade-ring__inner">
-          <div className="grade-ring__letter" style={{ color }}>{report.grade ?? "—"}</div>
+          <div className="grade-ring__letter" style={{ color }}>{report.grade ?? "-"}</div>
           <div className="grade-ring__score">{score}/100</div>
         </div>
       </div>
@@ -112,7 +112,7 @@ function exportJson(report: ReportT) {
   a.href = url;
   a.download = `security-report-${report.id.slice(0, 8)}.json`;
   // Some browsers require the anchor to be in the DOM, and revoking the object
-  // URL synchronously after click() can abort the download — defer it.
+  // URL synchronously after click() can abort the download - defer it.
   document.body.appendChild(a);
   a.click();
   a.remove();

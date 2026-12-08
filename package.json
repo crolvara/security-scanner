@@ -2,7 +2,7 @@
   "name": "security-scanner",
   "version": "1.0.0",
   "private": true,
-  "description": "Passive API security scanner — dev orchestration.",
+  "description": "Passive API security scanner - dev orchestration.",
   "scripts": {
     "dev": "concurrently -k -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
     "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload",

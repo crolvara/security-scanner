@@ -112,7 +112,7 @@ async def scan_stream(request: Request, url: str, consent: bool = False, jwt: st
     _enforce_rate_limit(request)
     try:
         payload = ScanRequest(url=url, jwt_token=jwt, consent=consent)
-    except Exception as exc:  # noqa: BLE001 — surface validation as a stream error
+    except Exception as exc:  # noqa: BLE001 - surface validation as a stream error
         raise HTTPException(status_code=422, detail=str(exc))
 
     ip = client_ip(request)

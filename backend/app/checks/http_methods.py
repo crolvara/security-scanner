@@ -1,7 +1,7 @@
 """HTTP methods / OPTIONS check.
 
 Enumerates allowed methods via OPTIONS and flags dangerous ones. We never send
-destructive requests (PUT/DELETE/PATCH) against a third-party target — only the
+destructive requests (PUT/DELETE/PATCH) against a third-party target - only the
 safe, idempotent OPTIONS and TRACE probes.
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ class HttpMethodsCheck(BaseCheck):
                 evidence=f"Method: {method}", owasp=OWASP_MISCONFIG, cwe="CWE-650",
             ))
 
-        # TRACE probe (safe, non-destructive) — detects Cross-Site Tracing exposure.
+        # TRACE probe (safe, non-destructive) - detects Cross-Site Tracing exposure.
         try:
             trace = await ctx.client.request("TRACE", ctx.target_url)
             if trace.status_code < 400:

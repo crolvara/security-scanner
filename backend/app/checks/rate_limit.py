@@ -33,7 +33,7 @@ class RateLimitCheck(BaseCheck):
             findings.append(self.finding(
                 title="The server advertises rate limiting",
                 severity=Severity.INFO, ok=True,
-                description="RateLimit headers were found — a request throttling policy is in place.",
+                description="RateLimit headers were found - a request throttling policy is in place.",
                 remediation="No action required.", evidence=evidence,
                 owasp="API4:2023 Unrestricted Resource Consumption",
             ))
@@ -56,7 +56,7 @@ class RateLimitCheck(BaseCheck):
             findings.append(self.finding(
                 title="No rate limiting detected",
                 severity=Severity.MEDIUM,
-                description=f"{n} consecutive requests went through without 429 and without RateLimit headers — abuse/DoS is possible.",
+                description=f"{n} consecutive requests went through without 429 and without RateLimit headers - abuse/DoS is possible.",
                 remediation="Introduce request throttling (per-IP/per-token) and return 429 with Retry-After.",
                 evidence=f"Statuses: {_summarize(statuses)}",
                 owasp="API4:2023 Unrestricted Resource Consumption", cwe="CWE-770",

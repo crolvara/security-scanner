@@ -38,11 +38,11 @@ export function summaryText(score: number, issues: number): string {
   if (score >= 90) {
     return issues === 0
       ? "Excellent security. No issues found."
-      : `Excellent security — only ${problems(issues)} to review.`;
+      : `Excellent security - only ${problems(issues)} to review.`;
   }
   if (score >= 70) return `Solid baseline, but ${problems(issues)} to address.`;
-  if (score >= 40) return `Notable risks — ${problems(issues)} to look into.`;
-  return `Serious security gaps — ${problems(issues)} to fix urgently.`;
+  if (score >= 40) return `Notable risks - ${problems(issues)} to look into.`;
+  return `Serious security gaps - ${problems(issues)} to fix urgently.`;
 }
 
 export function formatDate(iso: string | null): string {

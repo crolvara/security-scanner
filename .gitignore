@@ -12,7 +12,7 @@
 **/dist/
 *.tsbuildinfo
 
-# Claude Code (agent instructions + local settings — not part of the public repo)
+# Claude Code (agent instructions + local settings - not part of the public repo)
 CLAUDE.md
 .claude/
 
